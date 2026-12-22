@@ -57,8 +57,9 @@
     </div>
   </div>
 
-  <span class="status" data-i18n="status">Coming soon to Google Play</span>
+  <span class="status" data-i18n="status">Out now · version 1.0</span>
   <p class="lead" data-i18n="lead"></p>
+  <p><a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.zoospects.game"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12-7.5z"/></svg><span data-i18n="play">Get it on Google Play</span></a></p>
 
   <h2 data-i18n="how_title">How to play</h2>
   <div class="steps">
@@ -92,8 +93,8 @@
       "es": {
           "doc": "Zoospects: Sudoku de Misterio",
           "tag": "Un sudoku lleno de sospechosos",
-          "status": "Muy pronto en Google Play",
-          "play": "Próximamente en Google Play",
+          "status": "Ya disponible · versión 1.0",
+          "play": "Disponible en Google Play",
           "lead": "Alguien se ha llevado la zapatilla izquierda. En Villa Hocico Alto todos son animales, todos son sospechosos y nadie ha cerrado nunca con llave una despensa. Lee lo que declaran, coloca a cada uno en su casilla y descubre al culpable. Es un puzle de lógica como el sudoku, con una sola solución y sin adivinar.",
           "how_title": "Cómo se juega",
           "s1_t": "Lee las declaraciones",
@@ -128,8 +129,8 @@
       "en": {
           "doc": "Zoospects: Mystery Sudoku",
           "tag": "A sudoku full of suspects",
-          "status": "Coming soon to Google Play",
-          "play": "Coming soon to Google Play",
+          "status": "Out now · version 1.0",
+          "play": "Get it on Google Play",
           "lead": "Somebody has taken the left slipper. In Upper Snoutly everyone is an animal, everyone is a suspect and nobody has ever locked a pantry. Read the statements, put everybody in their square and find out who did it. It is a logic puzzle like sudoku, with a single solution and no guessing.",
           "how_title": "How to play",
           "s1_t": "Read the statements",
@@ -164,8 +165,8 @@
       "fr": {
           "doc": "Zoospects : Sudoku Enquête",
           "tag": "Un sudoku plein de suspects",
-          "status": "Bientôt sur Google Play",
-          "play": "Bientôt sur Google Play",
+          "status": "Disponible · version 1.0",
+          "play": "Disponible sur Google Play",
           "lead": "Quelqu’un a pris le chausson gauche. À Haut-Museau, tout le monde est un animal, tout le monde est suspect et personne n’a jamais fermé un garde-manger à clé. Lis les dépositions, place chacun sur sa case et trouve le coupable. C’est un casse-tête logique comme le sudoku, avec une seule solution et sans deviner.",
           "how_title": "Comment jouer",
           "s1_t": "Lis les dépositions",
@@ -200,8 +201,8 @@
       "de": {
           "doc": "Zoospects: Krimi-Sudoku",
           "tag": "Ein Sudoku voller Verdächtiger",
-          "status": "Bald bei Google Play",
-          "play": "Bald bei Google Play",
+          "status": "Erhältlich · Version 1.0",
+          "play": "Jetzt bei Google Play",
           "lead": "Jemand hat den linken Hausschuh mitgenommen. In Oberschnauz ist jeder ein Tier, jeder verdächtig, und niemand hat je eine Speisekammer abgeschlossen. Lies die Aussagen, setze alle auf ihr Feld und finde heraus, wer es war. Ein Logikrätsel wie Sudoku, mit genau einer Lösung und ganz ohne Raten.",
           "how_title": "So wird gespielt",
           "s1_t": "Lies die Aussagen",
@@ -249,6 +250,7 @@
     document.getElementById("back").href = "../?lang=" + lang;
     document.getElementById("more").href = "../?lang=" + lang;
     document.getElementById("privacy").href = "privacy.html?lang=" + lang;
+    document.getElementById("play").href = "https://play.google.com/store/apps/details?id=com.zoospects.game&hl=" + lang;
     buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.setLang === lang); });
   }
   buttons.forEach(function (b) {
