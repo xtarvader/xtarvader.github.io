@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoospects: Mystery Sudoku</title>
+<meta name="description" content="Zoospects: a mystery sudoku full of animal suspects. 240 cases, three new ones every day and no guessing. No ads, no purchases, works offline.">
+<meta property="og:title" content="Zoospects: Mystery Sudoku">
+<meta property="og:image" content="https://xtarvader.github.io/zoospects/hero.webp">
+<meta name="theme-color" content="#F3ECDF">
+<link rel="icon" type="image/webp" href="icon.webp">
+<link rel="stylesheet" href="../css/game.css">
+<style>
+  .steps { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .steps div { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+  .steps b { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; color: #fff; font: 1.3rem var(--display); margin-bottom: 10px; }
+  .steps div:nth-child(1) b { background: var(--amber); box-shadow: inset 0 -4px 0 var(--amber-edge); }
+  .steps div:nth-child(2) b { background: var(--red); box-shadow: inset 0 -4px 0 var(--red-edge); }
+  .steps div:nth-child(3) b { background: var(--teal); box-shadow: inset 0 -4px 0 var(--teal-edge); }
+  .steps h3 { margin: 0 0 4px; font-size: 1.1rem; font-weight: 900; }
+  .steps p { margin: 0; color: var(--ink-soft); }
+  .shot-grid { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 260px)); }
+  .shot-grid img { border-radius: 22px; border: 2px solid var(--line); box-shadow: 0 8px 0 var(--line); width: 100%; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+  .pills li { font-weight: 800; padding: 8px 14px; border-radius: 10px; background: var(--card); border: 2px solid var(--line); }
+</style>
+<script>
+  var LANGS = ["en", "es", "fr", "de"];
+  function pickLang() {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (LANGS.indexOf(q) >= 0) return q;
+    try { var saved = localStorage.getItem("lang"); if (LANGS.indexOf(saved) >= 0) return saved; } catch (e) {}
+    var nav = (navigator.language || "").toLowerCase().slice(0, 2);
+    return LANGS.indexOf(nav) >= 0 ? nav : "en";
+  }
+  document.documentElement.lang = pickLang();
+</script>
+</head>
+<body class="amber">
+<div class="wrap">
+  <header class="top">
+    <a class="back" id="back" href="../">← L.M.F.P.</a>
+    <div class="langs">
+      <button type="button" data-set-lang="es" lang="es" title="Español">ES</button>
+      <button type="button" data-set-lang="en" lang="en" title="English">EN</button>
+      <button type="button" data-set-lang="fr" lang="fr" title="Français">FR</button>
+      <button type="button" data-set-lang="de" lang="de" title="Deutsch">DE</button>
+    </div>
+  </header>
+
+  <div class="cover"><img src="hero.webp" width="1024" height="500" alt=""></div>
+  <div class="head">
+    <img class="icon" src="icon.webp" width="112" height="112" alt="">
+    <div>
+      <h1>Zoospects</h1>
+      <p class="tag" data-i18n="tag">A sudoku full of suspects</p>
+    </div>
+  </div>
+
+  <span class="status" data-i18n="status">Coming soon to Google Play</span>
+  <p class="lead" data-i18n="lead"></p>
+
+  <h2 data-i18n="how_title">How to play</h2>
+  <div class="steps">
+    <div><b>1</b><h3 data-i18n="s1_t"></h3><p data-i18n="s1_p"></p></div>
+    <div><b>2</b><h3 data-i18n="s2_t"></h3><p data-i18n="s2_p"></p></div>
+    <div><b>3</b><h3 data-i18n="s3_t"></h3><p data-i18n="s3_p"></p></div>
+  </div>
+
+  <h2 data-i18n="shots_title">Screenshots</h2>
+  <div class="shot-grid">
+    <img id="shot1" src="shots/en/01.webp" width="540" height="960" alt="">
+    <img id="shot2" src="shots/en/02.webp" width="540" height="960" alt="">
+    <img id="shot3" src="shots/en/03.webp" width="540" height="960" alt="" loading="lazy">
+    <img id="shot4" src="shots/en/04.webp" width="540" height="960" alt="" loading="lazy">
+  </div>
+
+  <h2 data-i18n="feat_title">What's inside</h2>
+  <ul class="pills" id="features"></ul>
+
+  <nav class="links">
+    <a id="privacy" href="privacy.html" data-i18n="privacy">Privacy policy</a>
+    <a href="mailto:orbitaloverload.game@gmail.com" data-i18n="contact">Contact</a>
+    <a id="more" href="../" data-i18n="more">More games</a>
+  </nav>
+  <footer>&copy; 2026 L.M.F.P.</footer>
+</div>
+
+<script>
+(function () {
+  var T = {
+      "es": {
+          "doc": "Zoospects: Sudoku de Misterio",
+          "tag": "Un sudoku lleno de sospechosos",
+          "status": "Muy pronto en Google Play",
+          "play": "Próximamente en Google Play",
+          "lead": "Alguien se ha llevado la zapatilla izquierda. En Villa Hocico Alto todos son animales, todos son sospechosos y nadie ha cerrado nunca con llave una despensa. Lee lo que declaran, coloca a cada uno en su casilla y descubre al culpable. Es un puzle de lógica como el sudoku, con una sola solución y sin adivinar.",
+          "how_title": "Cómo se juega",
+          "s1_t": "Lee las declaraciones",
+          "s1_p": "Cada animal cuenta dónde estaba. Y cada especie tiene además su propia regla: la oca no soporta a nadie en sus esquinas y el flamenco jamás se sienta.",
+          "s2_t": "Coloca a todos",
+          "s2_p": "Un animal por fila y por columna, como en un sudoku. Tacha casillas, deshaz cuanto quieras y pide pistas que te explican el porqué.",
+          "s3_t": "Señala al culpable",
+          "s3_p": "Quien se quedó a solas con la víctima ha sido. Acúsalo y escucha su confesión: siempre hay una excusa.",
+          "shots_title": "Capturas",
+          "feat_title": "Qué trae",
+          "features": [
+              "240 casos de historia en ocho distritos",
+              "Tres casos nuevos cada día",
+              "3000 casos sin fin",
+              "24 especies, cada una con su regla",
+              "Tableros de 4×4 a 8×8",
+              "Tres tipos de caso, también con mentirosos",
+              "Pistas en tres pasos",
+              "60 logros",
+              "180 trajes, muebles y sellos que se ganan jugando",
+              "Letra grande, modo dislexia y alto contraste",
+              "Funciona sin conexión",
+              "Sin anuncios",
+              "Sin compras",
+              "Sin cuentas",
+              "Español, inglés, francés y alemán"
+          ],
+          "privacy": "Política de privacidad",
+          "contact": "Contacto",
+          "more": "Más juegos"
+      },
+      "en": {
+          "doc": "Zoospects: Mystery Sudoku",
+          "tag": "A sudoku full of suspects",
+          "status": "Coming soon to Google Play",
+          "play": "Coming soon to Google Play",
+          "lead": "Somebody has taken the left slipper. In Upper Snoutly everyone is an animal, everyone is a suspect and nobody has ever locked a pantry. Read the statements, put everybody in their square and find out who did it. It is a logic puzzle like sudoku, with a single solution and no guessing.",
+          "how_title": "How to play",
+          "s1_t": "Read the statements",
+          "s1_p": "Every animal says where it was. And every species has a rule of its own: the goose tolerates nobody at its corners, and the flamingo never sits down.",
+          "s2_t": "Place everybody",
+          "s2_p": "One animal per row and column, as in a sudoku. Cross out squares, undo as often as you like and ask for hints that explain why.",
+          "s3_t": "Name the culprit",
+          "s3_p": "Whoever was alone with the victim did it. Accuse them and hear the confession: there is always an excuse.",
+          "shots_title": "Screenshots",
+          "feat_title": "What's inside",
+          "features": [
+              "240 story cases in eight districts",
+              "Three new cases every day",
+              "3000 endless cases",
+              "24 species, each with its own rule",
+              "Boards from 4×4 to 8×8",
+              "Three kinds of case, liars included",
+              "Hints in three steps",
+              "60 achievements",
+              "180 outfits, furniture and stamps, all earned by playing",
+              "Large text, dyslexia mode and high contrast",
+              "Works offline",
+              "No ads",
+              "No purchases",
+              "No accounts",
+              "English, Spanish, French and German"
+          ],
+          "privacy": "Privacy policy",
+          "contact": "Contact",
+          "more": "More games"
+      },
+      "fr": {
+          "doc": "Zoospects : Sudoku Enquête",
+          "tag": "Un sudoku plein de suspects",
+          "status": "Bientôt sur Google Play",
+          "play": "Bientôt sur Google Play",
+          "lead": "Quelqu’un a pris le chausson gauche. À Haut-Museau, tout le monde est un animal, tout le monde est suspect et personne n’a jamais fermé un garde-manger à clé. Lis les dépositions, place chacun sur sa case et trouve le coupable. C’est un casse-tête logique comme le sudoku, avec une seule solution et sans deviner.",
+          "how_title": "Comment jouer",
+          "s1_t": "Lis les dépositions",
+          "s1_p": "Chaque animal dit où il était. Et chaque espèce a sa propre règle : l’oie ne supporte personne dans ses coins et le flamant ne s’assoit jamais.",
+          "s2_t": "Place tout le monde",
+          "s2_p": "Un animal par ligne et par colonne, comme au sudoku. Barre des cases, annule autant que tu veux et demande des indices qui expliquent pourquoi.",
+          "s3_t": "Désigne le coupable",
+          "s3_p": "Celui qui était en tête-à-tête avec la victime a fait le coup. Accuse-le et écoute ses aveux : il y a toujours une excuse.",
+          "shots_title": "Captures d’écran",
+          "feat_title": "Au programme",
+          "features": [
+              "240 enquêtes dans huit quartiers",
+              "Trois nouvelles enquêtes par jour",
+              "3000 enquêtes sans fin",
+              "24 espèces, chacune avec sa règle",
+              "Des grilles de 4×4 à 8×8",
+              "Trois types d’enquête, menteurs compris",
+              "Des indices en trois étapes",
+              "60 succès",
+              "180 tenues, meubles et tampons à gagner en jouant",
+              "Grand texte, mode dyslexie et contraste élevé",
+              "Fonctionne hors ligne",
+              "Sans publicité",
+              "Sans achats",
+              "Sans compte",
+              "Français, anglais, espagnol et allemand"
+          ],
+          "privacy": "Politique de confidentialité",
+          "contact": "Contact",
+          "more": "Plus de jeux"
+      },
+      "de": {
+          "doc": "Zoospects: Krimi-Sudoku",
+          "tag": "Ein Sudoku voller Verdächtiger",
+          "status": "Bald bei Google Play",
+          "play": "Bald bei Google Play",
+          "lead": "Jemand hat den linken Hausschuh mitgenommen. In Oberschnauz ist jeder ein Tier, jeder verdächtig, und niemand hat je eine Speisekammer abgeschlossen. Lies die Aussagen, setze alle auf ihr Feld und finde heraus, wer es war. Ein Logikrätsel wie Sudoku, mit genau einer Lösung und ganz ohne Raten.",
+          "how_title": "So wird gespielt",
+          "s1_t": "Lies die Aussagen",
+          "s1_p": "Jedes Tier sagt, wo es war. Und jede Art hat ihre eigene Regel: Die Gans duldet niemanden an ihren Ecken, und der Flamingo setzt sich nie hin.",
+          "s2_t": "Setze alle ein",
+          "s2_p": "Ein Tier pro Reihe und Spalte, wie beim Sudoku. Streiche Felder durch, nimm Züge zurück, so oft du willst, und hol dir Tipps, die den Grund verraten.",
+          "s3_t": "Nenne den Täter",
+          "s3_p": "Wer mit dem Opfer allein war, ist es gewesen. Klage ihn an und hör dir das Geständnis an: Eine Ausrede gibt es immer.",
+          "shots_title": "Screenshots",
+          "feat_title": "Das steckt drin",
+          "features": [
+              "240 Fälle in acht Bezirken",
+              "Jeden Tag drei neue Fälle",
+              "3000 Endlos-Fälle",
+              "24 Arten, jede mit eigener Regel",
+              "Spielfelder von 4×4 bis 8×8",
+              "Drei Arten von Fällen, auch mit Lügnern",
+              "Tipps in drei Schritten",
+              "60 Erfolge",
+              "180 Outfits, Möbel und Stempel, alle erspielbar",
+              "Große Schrift, Lesehilfe und hoher Kontrast",
+              "Läuft offline",
+              "Keine Werbung",
+              "Keine Käufe",
+              "Kein Konto nötig",
+              "Deutsch, Englisch, Französisch und Spanisch"
+          ],
+          "privacy": "Datenschutzerklärung",
+          "contact": "Kontakt",
+          "more": "Weitere Spiele"
+      }
+  };
+  var buttons = document.querySelectorAll("[data-set-lang]");
+  function apply(lang) {
+    var t = T[lang];
+    document.documentElement.lang = lang;
+    document.title = t.doc;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t[el.dataset.i18n]; });
+    var list = document.getElementById("features");
+    list.textContent = "";
+    t.features.forEach(function (f) { var li = document.createElement("li"); li.textContent = f; list.appendChild(li); });
+    ["shot1", "shot2", "shot3", "shot4"].forEach(function (id, i) {
+      document.getElementById(id).src = "shots/" + lang + "/0" + (i + 1) + ".webp";
+    });
+    document.getElementById("back").href = "../?lang=" + lang;
+    document.getElementById("more").href = "../?lang=" + lang;
+    document.getElementById("privacy").href = "privacy.html?lang=" + lang;
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.setLang === lang); });
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var lang = b.dataset.setLang;
+      try { localStorage.setItem("lang", lang); } catch (e) {}
+      history.replaceState(null, "", "?lang=" + lang);
+      apply(lang);
+    });
+  });
+  apply(document.documentElement.lang);
+})();
+</script>
+</body>
+</html>

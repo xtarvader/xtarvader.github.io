@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoospects — Privacy policy</title>
+<meta name="theme-color" content="#F3ECDF">
+<link rel="icon" type="image/webp" href="icon.webp">
+<link rel="stylesheet" href="../css/game.css">
+<script>
+  var LANGS = ["en", "es", "fr", "de"];
+  var TITLES = {
+    en: "Zoospects — Privacy policy",
+    es: "Zoospects — Política de privacidad",
+    fr: "Zoospects — Politique de confidentialité",
+    de: "Zoospects — Datenschutzerklärung"
+  };
+  // ?lang=xx manda; si no, el idioma elegido antes; si no, el del navegador.
+  function pickLang() {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (LANGS.indexOf(q) >= 0) return q;
+    try { var saved = localStorage.getItem("lang"); if (LANGS.indexOf(saved) >= 0) return saved; } catch (e) {}
+    var nav = (navigator.language || "").toLowerCase().slice(0, 2);
+    return LANGS.indexOf(nav) >= 0 ? nav : "en";
+  }
+  document.documentElement.lang = pickLang();
+  document.title = TITLES[document.documentElement.lang];
+</script>
+</head>
+<body class="amber">
+<!--
+  Política de privacidad de ZOOSPECTS, en los cuatro idiomas del juego. Si cambia lo que hace el juego,
+  hay que cambiarla EN LOS CUATRO IDIOMAS y poner la fecha nueva.
+-->
+<div class="wrap">
+<header class="top">
+  <a class="back" id="back" href="./">← Zoospects</a>
+  <div class="langs">
+    <button type="button" data-set-lang="es" lang="es" title="Español">ES</button>
+    <button type="button" data-set-lang="en" lang="en" title="English">EN</button>
+    <button type="button" data-set-lang="fr" lang="fr" title="Français">FR</button>
+    <button type="button" data-set-lang="de" lang="de" title="Deutsch">DE</button>
+  </div>
+</header>
+
+<main class="policy">
+<div data-lang="es" lang="es">
+<h1>Zoospects — Política de privacidad</h1>
+<p>Última actualización: 22 de diciembre de 2026</p>
+<p>Zoospects es un juego de lógica para Android publicado por L.M.F.P. («nosotros»). Esta página explica qué pasa con tus datos cuando juegas. En resumen: no recogemos ninguno.</p>
+<h2>1. Lo que el juego guarda en tu dispositivo</h2>
+<p>Tu progreso (casos resueltos, huellas, galletas, logros y objetos) y tus ajustes se guardan solo en tu dispositivo. No hay cuentas ni inicio de sesión, y no los enviamos a ningún servidor.</p>
+<h2>2. Copia de seguridad de Android</h2>
+<p>Si tienes activada la copia de seguridad de tu teléfono, Android puede guardar una copia de tu partida en tu propia cuenta de Google para recuperarla al cambiar de móvil o al reinstalar el juego. Esa copia la gestiona Google y nosotros no tenemos acceso a ella. Puedes desactivarla en los ajustes de tu teléfono.</p>
+<h2>3. Lo que el juego no hace</h2>
+<ul>
+<li>No muestra anuncios.</li>
+<li>No tiene compras.</li>
+<li>No usa analítica ni ninguna otra herramienta de seguimiento.</li>
+<li>No pide permiso de internet: funciona siempre sin conexión.</li>
+<li>No accede a tu ubicación, contactos, fotos, cámara ni micrófono.</li>
+</ul>
+<p>El único permiso que usa es el de vibración, que viene apagada y puedes activar en los ajustes del juego.</p>
+<h2>4. Enlaces y tienda</h2>
+<p>El botón de política de privacidad abre esta página en tu navegador. La web está alojada en GitHub Pages, y Google Play gestiona la descarga del juego; cada servicio aplica su propia política.</p>
+<h2>5. Menores</h2>
+<p>El juego está pensado para mayores de 13 años. No recoge datos de nadie, tampoco de menores.</p>
+<h2>6. Borrar tus datos</h2>
+<p>Para borrar todo lo que guarda el juego, borra sus datos en los ajustes de Android o desinstálalo. Si tenías copia de seguridad, puedes eliminarla desde tu cuenta de Google.</p>
+<h2>7. Cambios y contacto</h2>
+<p>Si algún día el juego cambia y esto deja de ser así, actualizaremos esta página antes. Para cualquier duda, escríbenos a <a href="mailto:orbitaloverload.game@gmail.com">orbitaloverload.game@gmail.com</a>.</p>
+</div>
+
+<div data-lang="en" lang="en">
+<h1>Zoospects — Privacy policy</h1>
+<p>Last updated: 22 December 2026</p>
+<p>Zoospects is a logic game for Android published by L.M.F.P. (“we”). This page explains what happens to your data when you play. In short: we collect none.</p>
+<h2>1. What the game keeps on your device</h2>
+<p>Your progress (solved cases, paws, biscuits, achievements and items) and your settings are kept on your device only. There are no accounts and no sign-in, and we do not send them to any server.</p>
+<h2>2. Android backup</h2>
+<p>If backup is turned on in your phone, Android may keep a copy of your progress in your own Google account, to restore it on a new phone or after reinstalling the game. Google manages that copy and we have no access to it. You can turn it off in your phone's settings.</p>
+<h2>3. What the game does not do</h2>
+<ul>
+<li>It shows no ads.</li>
+<li>It has no purchases.</li>
+<li>It uses no analytics or any other tracking tool.</li>
+<li>It does not ask for internet access: it always works offline.</li>
+<li>It does not access your location, contacts, photos, camera or microphone.</li>
+</ul>
+<p>The only permission it uses is vibration, which is off by default and can be turned on in the game's settings.</p>
+<h2>4. Links and store</h2>
+<p>The privacy policy button opens this page in your browser. This website is hosted on GitHub Pages, and Google Play handles the download of the game; each service applies its own policy.</p>
+<h2>5. Children</h2>
+<p>The game is intended for people aged 13 and over. It collects no data from anybody, children included.</p>
+<h2>6. Deleting your data</h2>
+<p>To delete everything the game keeps, clear its data in Android's settings or uninstall it. If you had a backup, you can remove it from your Google account.</p>
+<h2>7. Changes and contact</h2>
+<p>If the game ever changes and this is no longer true, we will update this page first. For any question, write to <a href="mailto:orbitaloverload.game@gmail.com">orbitaloverload.game@gmail.com</a>.</p>
+</div>
+
+<div data-lang="fr" lang="fr">
+<h1>Zoospects — Politique de confidentialité</h1>
+<p>Dernière mise à jour : 22 décembre 2026</p>
+<p>Zoospects est un jeu de logique pour Android publié par L.M.F.P. (« nous »). Cette page explique ce que deviennent tes données quand tu joues. En résumé : nous n’en collectons aucune.</p>
+<h2>1. Ce que le jeu garde sur ton appareil</h2>
+<p>Ta progression (enquêtes résolues, pattes, biscuits, succès et objets) et tes réglages sont gardés uniquement sur ton appareil. Il n’y a ni compte ni connexion, et nous ne les envoyons à aucun serveur.</p>
+<h2>2. Sauvegarde Android</h2>
+<p>Si la sauvegarde de ton téléphone est activée, Android peut garder une copie de ta partie dans ton propre compte Google, pour la retrouver sur un nouveau téléphone ou après une réinstallation. C’est Google qui gère cette copie et nous n’y avons pas accès. Tu peux la désactiver dans les réglages de ton téléphone.</p>
+<h2>3. Ce que le jeu ne fait pas</h2>
+<ul>
+<li>Il n’affiche aucune publicité.</li>
+<li>Il n’a aucun achat.</li>
+<li>Il n’utilise ni outil d’analyse ni autre outil de suivi.</li>
+<li>Il ne demande pas l’accès à internet : il fonctionne toujours hors ligne.</li>
+<li>Il n’accède ni à ta position, ni à tes contacts, tes photos, ta caméra ou ton micro.</li>
+</ul>
+<p>La seule autorisation utilisée est la vibration, désactivée par défaut et activable dans les réglages du jeu.</p>
+<h2>4. Liens et boutique</h2>
+<p>Le bouton de politique de confidentialité ouvre cette page dans ton navigateur. Ce site est hébergé par GitHub Pages, et Google Play gère le téléchargement du jeu ; chaque service applique sa propre politique.</p>
+<h2>5. Mineurs</h2>
+<p>Le jeu s’adresse aux personnes de 13 ans et plus. Il ne collecte les données de personne, mineurs compris.</p>
+<h2>6. Effacer tes données</h2>
+<p>Pour effacer tout ce que garde le jeu, efface ses données dans les réglages d’Android ou désinstalle-le. Si tu avais une sauvegarde, tu peux la supprimer depuis ton compte Google.</p>
+<h2>7. Modifications et contact</h2>
+<p>Si un jour le jeu change et que ceci n’est plus vrai, nous mettrons d’abord cette page à jour. Pour toute question, écris-nous à <a href="mailto:orbitaloverload.game@gmail.com">orbitaloverload.game@gmail.com</a>.</p>
+</div>
+
+<div data-lang="de" lang="de">
+<h1>Zoospects — Datenschutzerklärung</h1>
+<p>Zuletzt aktualisiert: 22. Dezember 2026</p>
+<p>Zoospects ist ein Logikspiel für Android, veröffentlicht von L.M.F.P. („wir“). Diese Seite erklärt, was mit deinen Daten passiert, wenn du spielst. Kurz gesagt: Wir erheben keine.</p>
+<h2>1. Was das Spiel auf deinem Gerät speichert</h2>
+<p>Dein Fortschritt (gelöste Fälle, Pfoten, Kekse, Erfolge und Gegenstände) und deine Einstellungen werden nur auf deinem Gerät gespeichert. Es gibt keine Konten und keine Anmeldung, und wir senden sie an keinen Server.</p>
+<h2>2. Android-Sicherung</h2>
+<p>Wenn die Sicherung auf deinem Handy aktiv ist, kann Android eine Kopie deines Spielstands in deinem eigenen Google-Konto ablegen, um ihn auf einem neuen Handy oder nach einer Neuinstallation wiederherzustellen. Diese Kopie verwaltet Google, wir haben keinen Zugriff darauf. Du kannst sie in den Einstellungen deines Handys abschalten.</p>
+<h2>3. Was das Spiel nicht tut</h2>
+<ul>
+<li>Es zeigt keine Werbung.</li>
+<li>Es hat keine Käufe.</li>
+<li>Es nutzt weder Analyse- noch andere Tracking-Werkzeuge.</li>
+<li>Es verlangt keinen Internetzugriff: Es läuft immer offline.</li>
+<li>Es greift nicht auf Standort, Kontakte, Fotos, Kamera oder Mikrofon zu.</li>
+</ul>
+<p>Die einzige Berechtigung ist die Vibration. Sie ist standardmäßig aus und lässt sich in den Einstellungen des Spiels einschalten.</p>
+<h2>4. Links und Store</h2>
+<p>Der Knopf zur Datenschutzerklärung öffnet diese Seite in deinem Browser. Die Website liegt bei GitHub Pages, und Google Play wickelt den Download des Spiels ab; für jeden Dienst gilt seine eigene Erklärung.</p>
+<h2>5. Minderjährige</h2>
+<p>Das Spiel richtet sich an Personen ab 13 Jahren. Es erhebt von niemandem Daten, auch nicht von Minderjährigen.</p>
+<h2>6. Deine Daten löschen</h2>
+<p>Um alles zu löschen, was das Spiel speichert, lösche seine Daten in den Android-Einstellungen oder deinstalliere es. Eine vorhandene Sicherung kannst du in deinem Google-Konto entfernen.</p>
+<h2>7. Änderungen und Kontakt</h2>
+<p>Sollte sich das Spiel einmal ändern und dies nicht mehr stimmen, aktualisieren wir zuerst diese Seite. Bei Fragen schreib uns an <a href="mailto:orbitaloverload.game@gmail.com">orbitaloverload.game@gmail.com</a>.</p>
+</div>
+</main>
+<footer>&copy; 2026 L.M.F.P.</footer>
+</div>
+
+<script>
+(function () {
+  var langButtons = document.querySelectorAll("[data-set-lang]");
+  function applyLang(lang) {
+    document.documentElement.lang = lang;
+    document.title = TITLES[lang];
+    langButtons.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.setLang === lang); });
+    document.getElementById("back").href = "./?lang=" + lang;
+  }
+  langButtons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var lang = b.dataset.setLang;
+      try { localStorage.setItem("lang", lang); } catch (e) {}
+      history.replaceState(null, "", "?lang=" + lang);
+      applyLang(lang);
+    });
+  });
+  applyLang(document.documentElement.lang);
+})();
+</script>
+</body>
+</html>
