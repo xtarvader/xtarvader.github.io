@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pomplings: Match 3 &amp; Collect</title>
-<meta name="description" content="Pomplings: a match-3 puzzle with a collector's heart. 500 levels, 25 worlds and 200 fluffy Pomplings to hatch and take onto the board. Free on Google Play.">
+<meta name="description" content="Pomplings: a match-3 puzzle with a collector's heart. 500 levels, 25 worlds and 200 fluffy Pomplings to hatch and take onto the board. Free.">
 <meta property="og:title" content="Pomplings: Match 3 &amp; Collect">
 <meta property="og:image" content="https://xtarvader.github.io/pomplings/hero.webp">
 <meta name="theme-color" content="#F3ECDF">
@@ -57,9 +57,9 @@
     </div>
   </div>
 
-  <span class="status" data-i18n="status">Out now</span>
+  <span class="status" data-i18n="status">Temporarily unavailable</span>
   <p class="lead" data-i18n="lead"></p>
-  <p><a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.pomplings.game"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12-7.5z"/></svg><span data-i18n="play">Get it on Google Play</span></a></p>
+  <p><a class="btn" id="play" style="display:none" href="https://play.google.com/store/apps/details?id=com.pomplings.game"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12-7.5z"/></svg><span data-i18n="play">Get it on Google Play</span></a></p>
 
   <h2 data-i18n="how_title">How to play</h2>
   <div class="steps">
@@ -91,7 +91,7 @@
 (function () {
   var T = {
     es: {
-      doc: "Pomplings: Puzle Combina 3", tag: "Combina, abre huevos y colecciona", status: "Ya disponible", play: "Disponible en Google Play",
+      doc: "Pomplings: Puzle Combina 3", tag: "Combina, abre huevos y colecciona", status: "No disponible temporalmente", play: "Disponible en Google Play",
       lead: "Un puzle de combinar tres con alma de colección. Junta piezas del mismo color en 500 niveles repartidos por 25 mundos, gana Semillas y abre huevos: de cada uno sale un Pompling, una bolita de pelo con su propio poder para el tablero.",
       how_title: "Cómo se juega",
       s1_t: "Combina tres", s1_p: "Desliza una pieza para juntar tres o más del mismo color. Con cuatro, cinco o en forma de L, T o cuadrado nacen piezas especiales.",
@@ -102,7 +102,7 @@
       privacy: "Política de privacidad", contact: "Contacto", more: "Más juegos"
     },
     en: {
-      doc: "Pomplings: Match 3 & Collect", tag: "Match, hatch and collect", status: "Out now", play: "Get it on Google Play",
+      doc: "Pomplings: Match 3 & Collect", tag: "Match, hatch and collect", status: "Temporarily unavailable", play: "Get it on Google Play",
       lead: "A match-3 puzzle with a collector's heart. Match pieces of the same colour through 500 levels across 25 worlds, earn Seeds and open eggs: each one hatches a Pompling, a fluffy pom-pom creature with a power of its own for the board.",
       how_title: "How to play",
       s1_t: "Match three", s1_p: "Swipe a piece to line up three or more of the same colour. Four, five or an L, T or square shape make special pieces.",
@@ -113,7 +113,7 @@
       privacy: "Privacy policy", contact: "Contact", more: "More games"
     },
     fr: {
-      doc: "Pomplings : puzzle 3 en ligne", tag: "Combine, fais éclore, collectionne", status: "Disponible", play: "Disponible sur Google Play",
+      doc: "Pomplings : puzzle 3 en ligne", tag: "Combine, fais éclore, collectionne", status: "Indisponible pour le moment", play: "Disponible sur Google Play",
       lead: "Un puzzle de trois en ligne avec une âme de collectionneur. Associe les pièces de la même couleur dans 500 niveaux répartis sur 25 mondes, gagne des Graines et ouvre des œufs : de chacun sort un Pompling, une petite boule de poils avec son propre pouvoir sur le plateau.",
       how_title: "Comment jouer",
       s1_t: "Aligne-en trois", s1_p: "Fais glisser une pièce pour en aligner trois ou plus de la même couleur. À quatre, à cinq ou en forme de L, de T ou de carré, tu crées des pièces spéciales.",
@@ -124,7 +124,7 @@
       privacy: "Politique de confidentialité", contact: "Contact", more: "Plus de jeux"
     },
     de: {
-      doc: "Pomplings: Match-3-Puzzle", tag: "Kombinieren, ausbrüten, sammeln", status: "Erhältlich", play: "Jetzt bei Google Play",
+      doc: "Pomplings: Match-3-Puzzle", tag: "Kombinieren, ausbrüten, sammeln", status: "Vorübergehend nicht verfügbar", play: "Jetzt bei Google Play",
       lead: "Ein Drei-Gewinnt-Puzzle mit Sammlerherz. Kombiniere gleichfarbige Teile in 500 Leveln auf 25 Welten, verdiene Samen und öffne Eier: Aus jedem schlüpft ein Pompling, ein flauschiges Bällchen mit eigener Kraft fürs Spielfeld.",
       how_title: "So wird gespielt",
       s1_t: "Kombiniere drei", s1_p: "Wische ein Teil, um drei oder mehr gleicher Farbe in eine Reihe zu bringen. Mit vier, fünf oder in L-, T- oder Quadratform entstehen Spezialteile.",
